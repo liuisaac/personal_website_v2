@@ -1,6 +1,6 @@
 const data = [
     {
-        header: "Sr. Dev @ UBC BizTech, building features that empower attendees",
+        header: "Sr. Dev @ UBC BizTech, building features that elevate events",
         href: "biztech",
         src: "/grid/biztech.webm",
         subheader: "Web app and dev features",
@@ -16,16 +16,16 @@ const data = [
     {
         header: "Dev @ Mecha Mayhem, Canada's largest robotics competition",
         href: "mecha-mayhem",
-        src: "/grid/laptop.mp4",
+        src: "/grid/mecha.mp4",
         subheader: "Canada's largest robotics competition",
         tech_stack: "AWS, Firebase, Computer Vision",
     },
     {
-        header: "Event Control, network failure tolerant tournament managers",
-        href: "event-control",
-        src: "/grid/ec.png",
-        subheader: "VRC5 Event Control and Orchestration",
-        tech_stack: "Go, SQLite, Mochi MQTT",
+        header: "npm-blast-radius, large-scale npm dependency graph pipelines",
+        href: "npm-blast-radius",
+        src: "/grid/npm.mp4",
+        subheader: "",
+        tech_stack: "Python, Apache Spark, Hadoop, GCP",
     },
     {
         header: "ChooChoo, distributed KV store packaged in a single .exe file",
@@ -35,11 +35,11 @@ const data = [
         tech_stack: "Go, BoltDB, Hashicorp Raft",
     },
     {
-        header: "npm-blast-radius, large-scale npm dependency graph pipelines",
+        header: "Event Control, network failure tolerant tournament managers",
         href: "event-control",
         src: "/grid/ec.png",
         subheader: "VRC5 Event Control and Orchestration",
-        tech_stack: "Python, Apache Spark",
+        tech_stack: "Go, SQLite, Mochi MQTT",
     },
     {
         header: "Polaris, event navigation and mapping that doesnt suck",

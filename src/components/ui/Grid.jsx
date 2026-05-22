@@ -89,7 +89,7 @@ const GridItem = ({ header, href, onSelect, src, subheader, tech_stack }) => {
                 )}
             </div>
             <div className="col">
-                <span className="font-bold text-lg leading-tight tracking-wider mt-2">
+                <span className="font-bold xl:text-lg text-sm leading-tight tracking-wider mt-2">
                     {header}
                 </span>
                 {/* {subheader && <span className="mt-2 text-slate xl:text-sm">{subheader}</span>} */}

@@ -1,0 +1,46 @@
+export const meta = {
+  id: "npm-blast-radius",
+  title: "npm blast radius",
+  role: "Owner",
+  year: "2026",
+  date: "2026",
+  tech_stack: "Python, PySpark, GraphFrames, Delta Lake, DuckDB, GCP Dataproc, Cloud Run",
+};
+
+import NpmBlastRadiusGraph from "@/components/graph/NPMBlastRadiusGraph";
+
+<NpmBlastRadiusGraph />
+
+## Project Overview 📋
+
+npm-blast-radius is an engine for the npm ecosystem, specifically for supply chain risk analysis. Given any individual package or package.json, it quantifies (PageRank, criticality, staleness, maintainer count, etc.) how much of the registry is burnt if that package is compromised and tracks how that risk has evolved over time through month-by-month snapshotting.
+
+## Historical Cases 💼
+
+On September 8, 2025, 18 widely used npm packages were compromised in a single phishing attack against maintainer Josh Junon, affecting over 2.6 billion weekly downloads including chalk, strip-ansi, and color-convert. The same month, the Shai-Hulud worm became the first self-replicating supply chain malware in npm history, harvesting credentials and autonomously spreading across the ecosystem. In March 2026, axios, with over 100 million weekly downloads, was compromised by North Korean state actor Sapphire Sleet, who injected a malicious dependency that deployed a cross-platform RAT across developer machines and CI/CD pipelines.  The malicious versions were live for approximately three hours before being pulled.
+
+This project is a experiment with PySpark that attempts to address "if this package gets compromised, what is the exact blast radius across my registry?"
+
+An overused xkcd comic for this exact situation:
+<img src="https://www.explainxkcd.com/wiki/images/d/d7/dependency.png" alt="Every modern digital infrastructure" />
+
+The ultimate hope is that more visibility into vulernable packages, enabled by large scale data processing engines like Spark, can help mitigate or bring more awareness to particularly risky dependencies.
+
+## Pipelines ♾️
+The core pipeline runs on GCP Dataproc Serverless. Raw npm registry JSON is ingested via a custom PySpark UDF that handles the registry's schema, where every package version is a map key rather than an array row. The UDF flattens 500k+ version manifests into three clean Parquet tables (packages, versions, maintainers), which feed into a GraphFrames job that constructs the dependency graph, runs PageRank, and scores each package by a composite criticality metric combining structural centrality, maintainer bus factor, and logarithmic staleness decay. Temporal snapshots are computed via PySpark window functions, point-in-time graph reconstruction for each monthly interval going back to 2021, giving the dataset its historical dimension.
+
+## Deployment 📦
+
+Incremental updates flow through a CouchDB replication follower that tails the npm `_changes` feed, merging new package publishes into Delta Lake tables via ACID upsert semantics. Seq state persisted between cron runs to GCP buckets so no changes are reprocessed or dropped. The serving layer is a FastAPI app on Cloud Run backed by DuckDB reading Parquet directly from GCS, keeping query latency under 100ms without a JVM in the path. A Cloud Scheduler job triggers the follower hourly; the API scales to zero between requests.
+
+![Snapshot deployments](/grid/npm-deploy.png)
+
+
+## Key Work 🔑
+
+- Built a distributed ETL pipeline on **GCP Dataproc Serverless** processing 500k+ package versions from the npm registry, normalizing nested JSON manifests into  Parquet tables via custom written PySpark UDFs
+- Modeled the full npm dependency graph using **GraphFrames**, computing PageRank and transitive blast radius across 5k packages with 33k+ edges to identify structural single points of failure
+- Designed a composite criticality score combining PageRank, maintainer bus factor, and logarithmic staleness decay — surfacing packages like `util-deprecate` (last published 2015, still transitively pulled by thousands of projects) as high-risk
+- Computed 65 monthly temporal snapshots using **PySpark window functions** for point-in-time graph reconstruction, enabling historical trend queries that show e.g. `yaml`'s PageRank growing 7.5× from 2021 to 2026
+- Built a **Delta Lake** streaming ingest pipeline following the npm CouchDB replication feed, merging incremental package publishes into versioned tables with ACID upsert semantics
+- Deployed a **FastAPI** serving layer on **Cloud Run** backed by **DuckDB** reading directly from GCS Parquet, with a `/audit` endpoint that accepts a `package.json` and returns dependencies ranked by blast radius risk

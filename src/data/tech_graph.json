@@ -1,0 +1,82 @@
+[
+  {
+    "id": "biztech",
+    "name": "UBC BizTech",
+    "technologies": ["TypeScript", "React", "Node.js", "AWS Lambda", "DynamoDB", "Cognito", "Docker", "Slack API", "Discord API", "NFC"]
+  },
+  {
+    "id": "mecha-mayhem",
+    "name": "Mecha Mayhem",
+    "technologies": ["Next.js", "React", "TypeScript", "Python", "OpenCV", "Tesseract OCR", "FFmpeg", "AWS EC2", "AWS Lambda", "AWS S3", "Firebase", "Cloudflare", "Vercel"]
+  },
+  {
+    "id": "npm-blast-radius",
+    "name": "NPM Blast Radius",
+    "technologies": ["Python", "PySpark", "Apache Spark", "Delta Lake", "Hadoop", "GraphFrames", "GCS", "FastAPI", "Parquet"]
+  },
+  {
+    "id": "choochoo",
+    "name": "ChooChoo",
+    "technologies": ["Go", "Raft", "BoltDB", "SQLite"]
+  },
+  {
+    "id": "chalkmd",
+    "name": "ChalkMD",
+    "technologies": ["Go", "Wails", "React", "TypeScript"]
+  },
+  {
+    "id": "event-control",
+    "name": "Event Control",
+    "technologies": ["TypeScript", "Go", "Svelte", "SQLite", "MQTT", "mDNS"]
+  },
+  {
+    "id": "polaris",
+    "name": "Polaris",
+    "technologies": ["React", "Node.js", "MongoDB", "MappedIn SDK", "Voiceflow", "Multer"]
+  },
+  {
+    "id": "oniva",
+    "name": "Oniva",
+    "technologies": ["React", "Node.js", "Express", "MongoDB", "Google Cloud Vision API", "Google Maps API"]
+  },
+  {
+    "id": "cyl",
+    "name": "Cache You Later",
+    "technologies": ["Next.js", "Node.js", "MongoDB", "Google Maps API"]
+  },
+  {
+    "id": "examifai",
+    "name": "Examif.AI",
+    "technologies": ["React", "Python", "Flask", "MongoDB", "OpenAI API"]
+  },
+  {
+    "id": "swcdb",
+    "name": "SWC Disnake Bot",
+    "technologies": ["Python", "Disnake", "Flask"]
+  },
+  {
+    "id": "bomb-party",
+    "name": "Bomb Party Bot",
+    "technologies": ["Python", "OpenCV", "Tesseract OCR", "Pynput"]
+  },
+  {
+    "id": "mpga",
+    "name": "MPGA PhotoEditor",
+    "technologies": ["Java", "Java Swing", "JUnit"]
+  },
+  {
+    "id": "vex",
+    "name": "210X Robotics",
+    "technologies": ["C++", "PROS", "VEX V5", "LVGL", "PID Control", "Pure Pursuit", "Kalman Filter"]
+  },
+  {
+    "id": "chess-engine",
+    "name": "Chess Engine",
+    "technologies": ["Python", "PyTorch", "TensorFlow", "NumPy"]
+  },
+  {
+    "id": "sap",
+    "name": "Intern @ SAP",
+    "technologies": ["Python", "Groovy", "Jenkins", "Docker", "Cloud Foundry", "AWS", "Azure", "GCP", "OpenAI API", "Flask", "PostgreSQL"]
+  }
+]

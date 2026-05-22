@@ -2,6 +2,7 @@ import ChalkmdArticle, { meta as chalkmdMeta } from "./chalkmd.mdx";
 import MechaMayhemArticle, { meta as mechaMayhemMeta } from "./mecha-mayhem.mdx";
 import EventControlArticle, { meta as eventControlMeta } from "./event-control.mdx";
 import ChoochooArticle, { meta as choochooMeta } from "./choochoo.mdx";
+import NpmBlastRadiusArticle, { meta as npmBlastRadiusMeta } from "./npm-blast-radius.mdx";
 import BiztechArticle, { meta as biztechMeta } from "./biztech.mdx";
 import PolarisArticle, { meta as polarisMeta } from "./polaris.mdx";
 import OnivaArticle, { meta as onivaMeta } from "./oniva.mdx";
@@ -28,6 +29,10 @@ export const articles = [
     {
         ...choochooMeta,
         Component: ChoochooArticle
+    },
+    {
+        ...npmBlastRadiusMeta,
+        Component: NpmBlastRadiusArticle
     },
     {
         ...biztechMeta,
