@@ -35,9 +35,8 @@ const Overlay = () => {
                         </span>
                     </div>
                     <ul className="text-white">
-                        <li>• 3rd year computer science student 🆘</li>
-                        <li>• Developer @ <Link href="/projects/biztech">UBC Biztech 🤖</Link></li>
-                        <li>• Engineering and Event Control @ <Link href="/projects/mecha-mayhem">Mecha Mayhem 🚀</Link></li>
+                        <li>• 4th year computer science student 🆘</li>
+                        <li>• Developer @ <Link href="/projects/biztech">UBC Biztech</Link>, teaching BizBot to balance 🤖</li>
                         {/* <li>• Building ChalkMD, an open-sourced Obsidian port in Go 📝</li> */}
                     </ul>
                 </div>
@@ -51,7 +50,21 @@ const Overlay = () => {
 
                     <div className="flex flex-col divide-y divide-slate/50">
                         <div className="flex flex-row items-center justify-between pb-2 text-white">
-                            <span>Forward Deployed Software Engineer Intern @ Palantir</span>
+                            <span>Incoming Software Engineer Intern @ Palantir</span>
+                            <span className="hidden sm:flex text-sm text-slate/70">Summer 2027</span>
+                        </div>
+                        <div className="flex flex-row items-center justify-between py-2 text-white">
+                            <span>
+                                Forward Deployed Software Engineer Intern @ Palantir{" "}
+                                <a
+                                    href="https://community.palantir.com/t/serving-isochrones-at-scale-in-foundry/7125"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-[#4493F8] whitespace-nowrap"
+                                >
+                                    (read the writeup ↗)
+                                </a>
+                            </span>
                             <span className="hidden sm:flex text-sm text-slate/70">Summer 2026</span>
                         </div>
                         <div className="flex flex-row items-center justify-between py-2 text-white">

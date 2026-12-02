@@ -80,7 +80,7 @@ const CompanyIcon = ({ src }) => {
     );
 };
 
-const Description = ({ brief, date, description, location, title }) => {
+const Description = ({ brief, date, description, link, location, title }) => {
     return (
         <div className="sm:ml-24 ml-12 w-full">
             <header className="font-bold md:text-4xl sm:text-3xl text-2xl">{title}</header>
@@ -101,6 +101,16 @@ const Description = ({ brief, date, description, location, title }) => {
                         ◦ {desc}
                     </p>
                 ))}
+                {link && (
+                    <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#4493F8] mt-2 w-fit hover:underline"
+                    >
+                        {link.label} ↗
+                    </a>
+                )}
             </div>
         </div>
     );
@@ -140,6 +150,7 @@ const TimelineRow = ({ index, isLast, item }) => {
                     date={item.date}
                     brief={item.brief}
                     description={item.description}
+                    link={item.link}
                 />
             </div>
         </motion.div>

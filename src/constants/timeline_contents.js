@@ -1,12 +1,26 @@
 const data = [
     {
-        brief: "🚀 Incoming 2026 Summer FDSE Intern @ Palantir",
-        date: "Jun. 2026 - Aug. 2026",
+        brief: "🛠️ Incoming 2027 Summer SWE Intern @ Palantir",
+        date: "May 2027 - Aug. 2027",
         description: [
-            "I wonder what I'm going to write here...",
-            "...",
-            "...",
+            "I wonder what I'm going to write here (for real this time)...",
         ],
+        location: "New York, NY",
+        src: "/timeline/pltr.png",
+        title: "Software Engineer Intern",
+    },
+    {
+        brief: "🗺️ Geospatial at scale in Foundry",
+        date: "May 2026 - Aug. 2026",
+        description: [
+            "Served subsecond driving-time lookups from 300M+ profiles to 20k+ locations by precomputing Valhalla isochrones quantized to H3 tiles, partitioning tasks geographically across Spark executors to prevent skipped heartbeats",
+            "Made Foundry geospatial datasets explorable in real time at any size by building a Conjure/Java endpoint that streams only in-view map data over Arrow IPC, so query cost scales with the viewport, not the dataset",
+            "Cut per-pod network ingress up to 39% on warm-start image pulls by building a content-addressed container snapshotter that reuses chunks shared across Spark/Flink image versions",
+        ],
+        link: {
+            href: "https://community.palantir.com/t/serving-isochrones-at-scale-in-foundry/7125",
+            label: "Read the writeup: Serving Isochrones at Scale in Foundry",
+        },
         location: "New York, NY",
         src: "/timeline/pltr.png",
         title: "Software Engineer Intern - Forward Deployed",
