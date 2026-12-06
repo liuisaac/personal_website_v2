@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Briefs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a game-night card, handed face down. IDEA: a sealed client brief. PICTURE: the card itself, cover then reveal.
+   COLOUR: white ground, ink text, deck red #e5484d accent. TYPE: DM Sans, matching the slides. LAYOUT: one column, phone first. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--ink:light-dark(#19191d,#f1f1f3);--mute:light-dark(#6b6b73,#a3a3ab);--line:light-dark(#e4e4e8,#2c2c31);--red:#e5484d;--card:light-dark(#fafafa,#1b1b1f);--tint:light-dark(#fdeeee,#2a1617)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:640px;margin:0 auto;padding:28px 18px 56px}
+.lbl{font-size:13px;font-weight:800;margin:0 0 6px}
+h1{font-size:34px;line-height:1.05;margin:0 0 8px;font-weight:600;text-wrap:balance}
+.lead{color:var(--mute);margin:0 0 22px}
+.tabs{display:flex;gap:8px;margin-bottom:18px}
+.tabs a{flex:1;text-align:center;padding:12px 10px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600}
+.tabs a[aria-current=true]{border-color:var(--red);color:var(--red);background:var(--tint)}
+.tabs a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.cover{border:1.5px dashed var(--line);border-radius:14px;padding:40px 22px;text-align:center;background:var(--card)}
+.cover p{margin:0 0 18px;color:var(--mute)}
+button{font:inherit;font-weight:600;min-height:48px;padding:12px 22px;border-radius:10px;border:0;background:var(--red);color:#fff;cursor:pointer}
+.brief{display:none}
+.open .brief{display:block}.open .cover{display:none}
+.who{font-size:14px;color:var(--mute);margin:0 0 4px}
+.real{background:var(--tint);border-left:4px solid var(--red);border-radius:8px;padding:14px 16px;margin:0 0 20px}
+.real b{display:block;color:var(--red);font-size:14px;margin-bottom:4px}
+h2{font-size:19px;margin:22px 0 8px}
+ul{margin:0;padding-left:20px}li{margin:4px 0}
+.yn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;border-top:1px solid var(--line);padding-top:10px}
+.yn span:nth-child(even){font-weight:800;white-space:nowrap}
+.y{color:#1f9d55}.n{color:var(--red)}
+.rules{margin-top:26px;padding:16px;border:1.5px solid var(--line);border-radius:12px}
+.rules h2{margin-top:0}
+.hide{margin-top:18px;background:transparent;color:var(--mute);border:1.5px solid var(--line)}
+</style>
+<main class="wrap">
+  <p class="lbl">UBC BizTech · How to Think Like an FDE</p>
+  <h1>Client briefs</h1>
+  <p class="lead">For the client only. Don't show your group.</p>
+  <nav class="tabs" aria-label="Rounds">
+    <a href="#round-1" id="t1">Round 1: EMS</a>
+    <a href="#round-2" id="t2">Round 2: Food bank</a>
+  </nav>
+  <section id="card"></section>
+  <section class="rules">
+    <h2>How to play the client</h2>
+    <ul>
+      <li>Answer only “yes” or “no.” If it isn't a yes/no question, say “Yes or no only.”</li>
+      <li>If the answer doesn't matter, say “Not really.”</li>
+      <li>Count their questions. They get 20.</li>
+      <li>When they guess with “Your real problem is ___” and it matches, say yes. They win.</li>
+      <li>Don't volunteer the real problem. Make them find it.</li>
+    </ul>
+  </section>
+</main>
+<script>
+{
+const R={
+ "round-1":{who:"You are the head of New York City EMS.",
+  ask:"“We want a better way of routing ambulances to emergencies and transporting patients to hospitals.”",
+  real:"Ambulances keep taking patients to hospitals that are already full, and those hospitals turn them away. Picking the ambulance is fine; picking the hospital is the problem.",
+  facts:["About 500 ambulances at peak, about 70 hospitals, about 1.5 million calls a year.","Dispatch software is over 10 years old. It mostly just shows a map.","Dispatchers pick the ambulance by hand.","Hospitals report how full they are over the radio, every so often, so the info is stale.","You want to help dispatchers, not replace them.","You want something working in a month. Money isn't the issue."],
+  yn:[["Is response time the main issue?","No"],["Are hospitals turning patients away?","Yes"],["Is hospital capacity info out of date?","Yes"],["Do you need more ambulances?","No"],["Is the problem after pickup?","Yes"]]},
+ "round-2":{who:"You run a nonprofit that moves donated food to 30 food banks across the city.",
+  ask:"“We keep losing donations.”",
+  real:"Restaurants call to donate, nobody picks up, and they give up. By the time a pickup gets arranged, the food has spoiled.",
+  facts:["About 200 restaurants and grocery stores donate. About 150 donations a week; you want 500+.","Everything runs on phone calls and spreadsheets.","About 60% of the food is perishable and needs pickup within 2 to 4 hours.","Drivers are mostly volunteers. You might pay a courier as backup.","You also can't see which food banks have room."],
+  yn:[["Do you have too few donors?","No"],["Is the food spoiling before pickup?","Yes"],["Can donors reach you easily?","No"],["Is it mostly about drivers?","Not really"],["Does it happen on the phone?","Yes"]]}
+};
+const card=document.getElementById('card');
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function show(){
+  const k=R[location.hash.slice(1)]?location.hash.slice(1):"round-1";
+  document.getElementById('t1').setAttribute('aria-current',k==="round-1");
+  document.getElementById('t2').setAttribute('aria-current',k==="round-2");
+  const r=R[k];
+  card.className="";
+  card.innerHTML=`<div class="cover"><p>Only the client should look. Ready?</p><button id="rev" type="button">Reveal my brief</button></div>
+  <div class="brief">
+    <p class="who">${esc(r.who)}</p>
+    <p><b>What you tell the group:</b> ${esc(r.ask)}</p>
+    <div class="real"><b>Your real problem (secret)</b>${esc(r.real)}</div>
+    <h2>Facts you know</h2><ul>${r.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+    <h2>Likely questions</h2><div class="yn">${r.yn.map(([q,a])=>`<span>${esc(q)}</span><span class="${a==="Yes"?"y":"n"}">${esc(a)}</span>`).join('')}</div>
+    <button class="hide" id="hid" type="button">Hide brief</button>
+  </div>`;
+  document.getElementById('rev').addEventListener('click',()=>card.className="open");
+  document.getElementById('hid').addEventListener('click',()=>card.className="");
+}
+addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
